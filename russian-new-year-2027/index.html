@@ -74,6 +74,7 @@ h1 .yr::before{color:var(--red)} h1 .yr::after{color:var(--fir)}
 
 .facts{margin:clamp(22px,4vw,36px) 0 0;display:grid;gap:14px;max-width:34rem;font-size:clamp(1.05rem,2.3vw,1.25rem)}
 .facts p{margin:0}
+.facts .door{font-size:1.35em}
 .facts strong{font-weight:600;color:var(--paper)}
 .facts .sub{display:block;color:#c9c6e6;font-size:.92em}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
@@ -103,7 +104,7 @@ h2{font:700 clamp(1.5rem,4vw,2.3rem)/1.1 var(--display);margin:0 0 .5em;color:va
   .pile{top:50%;transform:translateY(-50%);right:clamp(20px,4vw,72px);width:min(38vw,560px);height:min(72vh,620px)}
 }
 @media (max-width:900px){
-  .pile{position:relative !important;right:auto;top:auto;width:100%;height:auto;display:flex;justify-content:center;margin:0 0 26px}
+  .pile{position:relative !important;right:auto;top:auto;width:100%;height:auto;display:flex;justify-content:center;align-items:flex-start;margin:0 0 26px}
   .pile .print{position:relative;width:31%;left:auto;right:auto;top:auto}
   .pile .p1{margin-right:-4%}.pile .p3{margin-left:-4%;top:14px}
 }
@@ -122,13 +123,14 @@ h2{font:700 clamp(1.5rem,4vw,2.3rem)/1.1 var(--display);margin:0 0 .5em;color:va
 .plate{position:relative;max-width:440px;justify-self:center;width:100%}
 .plate .main{--r:3deg}
 .plate .side{position:absolute;width:42%;left:-14%;bottom:-8%;--r:-7deg}
-@media (max-width:760px){.zak{grid-template-columns:1fr}.plate{max-width:340px;margin-bottom:24px}.plate .side{left:-6%}}
+@media (max-width:760px){.zak{grid-template-columns:1fr}.plate{max-width:340px;margin-bottom:24px}.plate .side{left:auto;right:-1%;--r:7deg}}
 
 /* ---------- photo wall ---------- */
-.wall{columns:4 200px;column-gap:clamp(20px,3vw,40px);max-width:1150px;padding:clamp(48px,8vw,96px) clamp(24px,6vw,84px) clamp(56px,8vw,96px)}
-.wall .print{margin:0 0 var(--mb,-14px);width:var(--w,100%);break-inside:avoid;position:relative;z-index:var(--z,0);
+.wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;max-width:1150px;margin:0 auto;padding:clamp(48px,8vw,96px) clamp(24px,6vw,84px) clamp(72px,10vw,120px)}
+.wall .print{width:calc(var(--w,100%) * .22);margin:0 1.2% var(--mb,-14px);position:relative;z-index:var(--z,0);
   transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg))}
-@media (max-width:560px){.wall{columns:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;padding:48px 14px 56px}
+@media (max-width:900px){.wall .print{width:calc(var(--w,100%) * .3)}}
+@media (max-width:560px){.wall{padding:48px 14px 72px}
   .wall .print{width:calc(var(--w,100%) * .47);padding:5px 5px 14px;margin:0 -1% calc(var(--mb,-14px) * .4);
     transform:translate(calc(var(--x,0%) * .5),calc(var(--y,0px) * .4)) rotate(var(--r,0deg))}}
 
@@ -520,8 +522,8 @@ footer .toast{font:900 clamp(2rem,7vw,4rem)/1 var(--display);color:var(--red);le
     <p><strong>Thursday, December 31, from 8pm until morning</strong></p>
     <p><strong>926 Broadway, Apt. 3B, Brooklyn</strong>
       <span class="sub">Myrtle Av / Broadway stop on the J, M and Z. <a href="https://maps.google.com/?q=926+Broadway+Brooklyn+NY">Open in Maps</a></span></p>
-    <p><strong>Door code #8686#</strong></p>
-    <p>Bring your friends, as always.</p>
+    <p class="door"><strong>Door code #8686#</strong></p>
+    <p>Bring your friends.</p>
   </div>
   <div class="cta">
     <a class="btn" href="#rsvp">RSVP</a>
