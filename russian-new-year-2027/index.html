@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Russian New Year 2027</title>
-<meta name="description" content="December 31, 8pm until morning. 926 Broadway, Brooklyn. Plus ones welcome.">
+<meta name="description" content="December 31, 8pm until morning. 926 Broadway, Brooklyn. Bring your friends.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Russian New Year 2027">
 <meta property="og:description" content="December 31, 8pm until morning. Brooklyn. RSVP inside.">
@@ -162,7 +162,7 @@ h2{font:700 clamp(1.5rem,4vw,2.3rem)/1.1 var(--display);margin:0 0 .5em;color:va
 form{display:grid;gap:18px}
 label,.legend{display:block;font-weight:600;margin-bottom:6px}
 .help{display:block;font-weight:400;color:var(--ink-soft);font-size:.9rem;margin-top:5px}
-input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #d9cbb3;border-radius:3px;padding:11px 12px}
+input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #d9cbb3;border-radius:3px;padding:11px 12px}
 input:focus,select:focus,textarea:focus{border-color:var(--night);outline:none;box-shadow:0 0 0 3px #f2c14e88}
 textarea{min-height:84px;resize:vertical}
 fieldset{border:0;padding:0;margin:0}
@@ -171,7 +171,7 @@ fieldset{border:0;padding:0;margin:0}
 .pills label{margin:0;font-weight:600;border:2px solid #d9cbb3;background:#fff;border-radius:99px;padding:9px 18px;cursor:pointer}
 .pills input:checked + label{background:var(--night);border-color:var(--night);color:var(--paper)}
 .pills input:focus-visible + label{outline:3px solid var(--gold);outline-offset:2px}
-.two{display:grid;grid-template-columns:1fr 8rem;gap:14px}
+.two{display:grid;grid-template-columns:1fr 11rem;gap:14px}
 .send{justify-self:start;border:0;cursor:pointer}
 .send[disabled]{opacity:.6;cursor:wait}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -520,7 +520,7 @@ footer .toast{font:900 clamp(2rem,7vw,4rem)/1 var(--display);color:var(--red);le
     <p><strong>926 Broadway, Apt. 3B, Brooklyn</strong>
       <span class="sub">Myrtle Av / Broadway stop on the J, M and Z. <a href="https://maps.google.com/?q=926+Broadway+Brooklyn+NY">Open in Maps</a></span></p>
     <p><strong>Door code #8686#</strong></p>
-    <p>Plus ones welcome, as always.</p>
+    <p>Bring your friends, as always.</p>
   </div>
   <div class="cta">
     <a class="btn" href="#rsvp">RSVP</a>
@@ -587,8 +587,9 @@ footer .toast{font:900 clamp(2rem,7vw,4rem)/1 var(--display);color:var(--red);le
             <input type="text" id="dietary" name="dietary" maxlength="200" placeholder="Vegetarian, no pork, allergies…">
           </div>
           <div>
-            <label for="plus">Plus ones</label>
-            <select id="plus" name="plus_ones"><option>0</option><option>1</option><option>2</option><option>3</option></select>
+            <label for="plus">Additional guests</label>
+            <input type="number" id="plus" name="extra_guests" min="0" max="20" value="0" inputmode="numeric">
+            <span class="help">How many people you're bringing.</span>
           </div>
         </div>
         <div>
