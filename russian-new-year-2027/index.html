@@ -39,6 +39,7 @@ a{color:var(--gold);text-underline-offset:3px}
 @media (max-width:560px){.hero{min-height:90svh}}
 .sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.45}
 .hero > *:not(.sky):not(.bg){position:relative}
+.hero > .pile{position:absolute}
 .bg{position:absolute;inset:0;overflow:hidden;background:var(--night)}
 .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:saturate(.85)}
 .bg img:first-child{opacity:1}
@@ -79,19 +80,37 @@ h1 .yr::before{color:var(--red)} h1 .yr::after{color:var(--fir)}
 .btn{display:inline-block;background:var(--red);color:var(--paper);text-decoration:none;font:700 1.05rem/1 var(--display);
   letter-spacing:.02em;padding:17px 26px 16px;border-radius:3px;box-shadow:4px 4px 0 var(--gold)}
 .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--gold)}
-.count{color:#c9c6e6;font-size:.98rem}
 
-/* ---------- the evening ---------- */
-.evening{padding:clamp(48px,8vw,96px) clamp(20px,6vw,80px);max-width:52rem}
+/* ---------- sections ---------- */
 h2{font:700 clamp(1.5rem,4vw,2.3rem)/1.1 var(--display);margin:0 0 .5em;color:var(--gold);letter-spacing:-.01em}
-.lede{font-size:clamp(1.15rem,2.6vw,1.4rem);max-width:36rem;margin:0 0 1.6em}
-.plus{margin:0;font-size:1.1rem;max-width:36rem}
+.lede{font-size:clamp(1.15rem,2.6vw,1.45rem);max-width:30rem;margin:clamp(18px,3vw,28px) 0 0;color:var(--paper)}
+
+/* prints: photos as little paper prints */
+.print{margin:0;background:var(--paper);padding:7px 7px 20px;border-radius:2px;box-shadow:0 12px 28px rgba(0,0,0,.45);transform:rotate(var(--r,0deg))}
+.print img,.print video{display:block;width:100%;height:auto}
+.print.bw img{filter:sepia(.25) contrast(1.05)}
+
+/* hero pile */
+.pile{position:absolute !important;right:clamp(20px,5vw,80px);top:clamp(28px,7vh,80px);width:min(40vw,560px);height:min(78vh,700px);pointer-events:none}
+.pile .print{position:absolute;width:46%}
+.pile .p1{left:0;top:4%;--r:-6deg;z-index:2}
+.pile .p2{right:2%;top:0;--r:5deg;width:42%}
+.pile .p3{left:30%;top:38%;--r:-2deg;width:44%;z-index:3}
+@media (min-width:901px){
+  .hero{justify-content:center}
+  .hero h1{font-size:clamp(2.5rem,7vw,8rem)}
+  .hero .lede,.hero .facts{max-width:min(34rem,50vw)}
+  .pile{top:50%;transform:translateY(-50%);right:clamp(20px,4vw,72px);width:min(38vw,560px);height:min(72vh,620px)}
+}
+@media (max-width:900px){
+  .pile{position:relative !important;right:auto;top:auto;width:100%;height:auto;display:flex;justify-content:center;margin:0 0 26px}
+  .pile .print{position:relative;width:31%;left:auto;right:auto;top:auto}
+  .pile .p1{margin-right:-4%}.pile .p3{margin-left:-4%;top:14px}
+}
 
 /* ---------- zakuski are mandatory ---------- */
-.zak{position:relative;overflow:hidden;padding:clamp(56px,9vw,110px) clamp(20px,6vw,80px);border-top:6px solid var(--red);border-bottom:6px solid var(--red)}
-.zak > img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
-.zak::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg, rgba(23,26,69,.96) 0%, rgba(23,26,69,.88) 48%, rgba(23,26,69,.45) 100%)}
-.zak > div{position:relative;z-index:2;max-width:40rem}
+.zak{padding:clamp(56px,9vw,110px) clamp(20px,6vw,80px);border-top:6px solid var(--red);border-bottom:6px solid var(--red);
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;overflow:hidden}
 .zak h2{font-size:clamp(1.9rem,5.4vw,3.4rem);color:var(--paper);line-height:1;text-transform:uppercase}
 .zak h2 span{color:var(--gold)}
 .zak .kicker{font:400 clamp(1.6rem,4.4vw,2.4rem)/1 var(--script);color:var(--gold);margin:0 0 .5em;transform:rotate(-3deg);transform-origin:left}
@@ -100,16 +119,40 @@ h2{font:700 clamp(1.5rem,4vw,2.3rem)/1.1 var(--display);margin:0 0 .5em;color:va
 .steps li::before{content:counter(s);font:900 2rem/1 var(--display);color:var(--red)}
 .steps strong{color:var(--paper)}
 .steps .last{font:700 clamp(1.15rem,3vw,1.6rem)/1.2 var(--display);color:var(--gold)}
+.plate{position:relative;max-width:440px;justify-self:center;width:100%}
+.plate .main{--r:3deg}
+.plate .side{position:absolute;width:42%;left:-14%;bottom:-8%;--r:-7deg}
+@media (max-width:760px){.zak{grid-template-columns:1fr}.plate{max-width:340px;margin-bottom:24px}.plate .side{left:-6%}}
 
 /* ---------- photo wall ---------- */
-.wall{columns:4 220px;column-gap:18px;padding:clamp(48px,8vw,96px) clamp(20px,6vw,80px) clamp(28px,5vw,56px)}
-.wall figure{margin:0 0 18px;break-inside:avoid;background:var(--paper);padding:8px 8px 22px;border-radius:2px;
-  box-shadow:0 10px 24px rgba(0,0,0,.35);transform:rotate(var(--r,0deg))}
-.wall img,.wall video{display:block;width:100%;height:auto}
-.wall .bw img{filter:sepia(.25) contrast(1.05)}
+.wall{columns:4 200px;column-gap:4px;max-width:1100px;padding:clamp(48px,8vw,96px) clamp(16px,5vw,72px) clamp(28px,5vw,56px)}
+.wall .print{margin:0 0 -14px;break-inside:avoid;position:relative}
+.wall .print:nth-child(3n){z-index:1}
+@media (max-width:560px){.wall{columns:2;column-gap:4px}.wall .print{padding:5px 5px 14px;margin-bottom:-8px}}
+
+/* ---------- countdown: soviet VFD clock ---------- */
+.clock{display:inline-flex;flex-direction:column;align-items:center;gap:6px;background:linear-gradient(#0d0f20,#06070f);border:3px solid #3b3f63;
+  border-radius:10px;padding:10px 16px 8px;box-shadow:inset 0 2px 10px rgba(0,0,0,.8),0 4px 0 #2a2d4d}
+.clock .digits{display:flex;align-items:center;gap:4px}
+.clock .grp{display:flex;flex-direction:column;align-items:center;gap:3px}
+.clock .pair{display:flex;gap:3px}
+.clock svg{width:clamp(17px,2.6vw,26px);height:auto;transform:skewX(-6deg)}
+.clock .seg{fill:#5ff2c4;opacity:.08}
+.clock .seg.on{opacity:1;filter:drop-shadow(0 0 3px #5ff2c4)}
+.clock .colon{color:#5ff2c4;font:700 1.4rem/1 var(--body);text-shadow:0 0 6px #5ff2c4;margin:0 1px 14px;animation:blink 1s steps(1) infinite}
+.clock .lab{font:600 .62rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#8a8fbf}
+.clock .msg2{color:#5ff2c4;font:700 1.1rem/1.4 var(--display);text-shadow:0 0 6px #5ff2c4}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.clock .colon{animation:none}}
 
 /* ---------- RSVP: the postcard ---------- */
-.rsvp-wrap{padding:clamp(20px,6vw,80px);padding-top:0}
+.rsvp-wrap{padding:clamp(20px,6vw,80px);padding-top:0;display:grid;grid-template-columns:minmax(0,40rem) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.side-pile{position:relative;height:100%;min-height:520px;max-width:520px}
+.side-pile .print{position:absolute;width:52%}
+.side-pile .s1{left:4%;top:4%;--r:-5deg}
+.side-pile .s2{right:4%;top:28%;--r:6deg}
+@media (max-width:900px){.rsvp-wrap{grid-template-columns:1fr}.side-pile{display:flex;justify-content:center;min-height:0;order:-1;max-width:none}
+  .side-pile .print{position:relative;width:42%;left:auto;right:auto;top:auto}.side-pile .s2{margin-left:-6%;top:18px}}
 .card{background:var(--paper);color:var(--ink);max-width:40rem;padding:clamp(24px,5vw,44px);border-radius:4px;position:relative;
   box-shadow:0 1px 0 #fff inset, 8px 8px 0 var(--fir)}
 .card::after{content:"";position:absolute;top:18px;right:18px;width:62px;height:74px;border:2px dashed #cbb99c;border-radius:2px;
@@ -142,7 +185,6 @@ fieldset{border:0;padding:0;margin:0}
 
 footer{padding:40px clamp(20px,6vw,80px) 56px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline}
 footer .toast{font:900 clamp(2rem,7vw,4rem)/1 var(--display);color:var(--red);letter-spacing:-.01em}
-footer p{margin:0;color:#c9c6e6}
 
 @media (max-width:560px){
   .wall{columns:2;column-gap:12px}
@@ -158,8 +200,8 @@ footer p{margin:0;color:#c9c6e6}
 
 <header class="hero">
   <div class="bg" aria-hidden="true">
-    <img src="img/hero-table.jpg" alt="" style="--i:1">
-    <img src="img/hero-cheers.jpg" alt="" style="--i:2" loading="lazy">
+    <img src="img/hero-cheers.jpg" alt="" style="--i:1">
+    <img src="img/hero-table.jpg" alt="" style="--i:2" loading="lazy">
     <img src="img/hero-toast.jpg" alt="" style="--i:3" loading="lazy">
     <img src="img/hero-family.jpg" alt="" style="--i:4" loading="lazy">
   </div>
@@ -461,32 +503,35 @@ footer p{margin:0;color:#c9c6e6}
 <polygon points="929.9,504.3 924.4,520.3 907.5,521.5 921.0,531.7 917.0,548.1 930.8,538.4 945.2,547.3 940.2,531.2 953.2,520.3 936.2,520.0" fill="#5fc6d9" opacity=".35"/>
 <polygon points="927.5,505.2 922.0,521.2 905.1,522.4 918.6,532.5 914.6,548.9 928.4,539.2 942.8,548.2 937.8,532.0 950.8,521.1 933.8,520.8" fill="#2e9b5f"/>
 </svg>
+  <div class="pile" aria-hidden="true">
+    <figure class="print p1"><video src="img/table-dance.mp4" autoplay muted loop playsinline></video></figure>
+    <figure class="print p2"><img src="img/dancer.jpg" alt=""></figure>
+    <figure class="print p3"><img src="img/nutcracker.jpg" alt=""></figure>
+  </div>
   <p class="greet">Happy New Year!</p>
   <h1 aria-label="Russian New Year 2027">
     <span class="ln" data-t="Russian" aria-hidden="true">Russian</span>
     <span class="ln" data-t="New Year" aria-hidden="true">New Year</span>
     <span class="ln yr" data-t="2027" aria-hidden="true">2027</span>
   </h1>
+  <p class="lede">Welcome back to the party of the year. Come hungry. Come thirsty. Prepare to dance.</p>
   <div class="facts">
     <p><strong>Thursday, December 31, from 8pm until morning</strong></p>
     <p><strong>926 Broadway, Apt. 3B, Brooklyn</strong>
       <span class="sub">Myrtle Av / Broadway stop on the J, M and Z. <a href="https://maps.google.com/?q=926+Broadway+Brooklyn+NY">Open in Maps</a></span></p>
+    <p><strong>Door code #8686#</strong></p>
+    <p>Plus ones welcome, as always.</p>
   </div>
   <div class="cta">
     <a class="btn" href="#rsvp">RSVP</a>
-    <span class="count" id="count"></span>
+    <div class="clock" id="clock" role="timer" aria-label="Time until midnight">
+      <div class="digits" id="digits"></div>
+    </div>
   </div>
 </header>
 
 <main>
-  <section class="evening" aria-labelledby="ev-h">
-    <h2 id="ev-h">The evening</h2>
-    <p class="lede">Winter is here, and only one thing can save us. This year, expect more of everything: more eating, more toasts, more dancing, more surprises.</p>
-    <p class="plus">Plus ones welcome, as always. Tell us about dietary needs below so we can give you the best Russian experience.</p>
-  </section>
-
   <section class="zak" aria-labelledby="zak-h">
-    <img src="img/zakuski.jpg" alt="" loading="lazy">
     <div>
       <h2 id="zak-h">Zakuski are <span>mandatory.</span></h2>
       <p class="kicker">How to eat like a Russian</p>
@@ -497,29 +542,26 @@ footer p{margin:0;color:#c9c6e6}
         <li><span class="last">Clink. Drink. Eat. Repeat.</span></li>
       </ol>
     </div>
+    <div class="plate">
+      <figure class="print main"><img src="img/zakuski.jpg" alt="A platter of zakuski: open sandwiches, salmon roe, deviled eggs, herring" loading="lazy"></figure>
+      <figure class="print side"><img src="img/roe.jpg" alt="" loading="lazy"></figure>
+    </div>
   </section>
 
   <section class="wall" aria-label="Photos from past parties and old New Years">
-    <figure style="--r:-1.5deg"><video src="img/table-dance.mp4" autoplay muted loop playsinline aria-hidden="true"></video></figure>
-    <figure class="bw" style="--r:1deg"><img src="img/grandmothers.jpg" alt="Two women toasting at a kitchen table" loading="lazy"></figure>
-    <figure style="--r:2deg"><img src="img/postcard.jpg" alt="Soviet New Year postcard" loading="lazy"></figure>
-    <figure style="--r:-1deg"><img src="img/dancer.jpg" alt="" loading="lazy"></figure>
-    <figure style="--r:1.5deg"><img src="img/yolka-kids.jpg" alt="Children in costumes by the New Year tree" loading="lazy"></figure>
-    <figure style="--r:-2deg"><img src="img/red-room.jpg" alt="" loading="lazy"></figure>
-    <figure class="bw" style="--r:1deg"><img src="img/bunnies.jpg" alt="A kindergarten New Year party, children dressed as bunnies" loading="lazy"></figure>
-    <figure style="--r:-1deg"><img src="img/roe.jpg" alt="" loading="lazy"></figure>
-    <figure style="--r:2deg"><video src="img/secret-room.mp4" autoplay muted loop playsinline aria-hidden="true"></video></figure>
-    <figure style="--r:-1.5deg"><img src="img/happy-new.jpg" alt="" loading="lazy"></figure>
-    <figure class="bw" style="--r:1deg"><img src="img/winter-kids.jpg" alt="Children in winter coats, 1930s" loading="lazy"></figure>
-    <figure style="--r:-1deg"><img src="img/nutcracker.jpg" alt="" loading="lazy"></figure>
-    <figure style="--r:1.5deg"><img src="img/family-1994.jpg" alt="New Year 1994" loading="lazy"></figure>
-    <figure style="--r:-2deg"><img src="img/party.jpg" alt="" loading="lazy"></figure>
+    <figure class="print bw" style="--r:2.5deg"><img src="img/grandmothers.jpg" alt="Two women toasting at a kitchen table" loading="lazy"></figure>
+    <figure class="print" style="--r:3deg"><img src="img/postcard.jpg" alt="Soviet New Year postcard" loading="lazy"></figure>
+    <figure class="print" style="--r:-1.5deg"><img src="img/yolka-kids.jpg" alt="Children in costumes by the New Year tree" loading="lazy"></figure>
+    <figure class="print bw" style="--r:2deg"><img src="img/bunnies.jpg" alt="A kindergarten New Year party, children dressed as bunnies" loading="lazy"></figure>
+    <figure class="print" style="--r:-2.5deg"><img src="img/hero-family.jpg" alt="A Soviet family New Year dinner" loading="lazy"></figure>
+    <figure class="print" style="--r:1.5deg"><img src="img/happy-new.jpg" alt="" loading="lazy"></figure>
+    <figure class="print bw" style="--r:-2deg"><img src="img/winter-kids.jpg" alt="Children in winter coats, 1930s" loading="lazy"></figure>
+    <figure class="print" style="--r:2.5deg"><img src="img/family-1994.jpg" alt="New Year 1994" loading="lazy"></figure>
   </section>
 
   <section class="rsvp-wrap" id="rsvp" aria-labelledby="rsvp-h">
     <div class="card" id="card">
       <h2 id="rsvp-h">RSVP</h2>
-      <p class="hint">So we know how much Olivier salad to make.</p>
 
       <form id="f" action="https://rny.nikolaysfamous.com/api/rsvp" method="post" novalidate>
         <div>
@@ -564,22 +606,49 @@ footer p{margin:0;color:#c9c6e6}
         <button type="button" id="again">Change your RSVP</button>
       </div>
     </div>
+    <div class="side-pile" aria-hidden="true">
+    <figure class="print s1"><video src="img/secret-room.mp4" autoplay muted loop playsinline></video></figure>
+    <figure class="print s2"><img src="img/red-room.jpg" alt="" loading="lazy"></figure>
+  </div>
   </section>
 </main>
 
 <footer>
   <span class="toast">Za zdorovie!</span>
-  <p>Questions? Text Niko.</p>
 </footer>
 
 <script>
 (() => {
-  // countdown to midnight, New York time
-  const midnight = new Date("2027-01-01T00:00:00-05:00");
-  const days = Math.ceil((midnight - Date.now()) / 864e5);
-  const c = document.getElementById("count");
-  if (days > 1) c.textContent = `Midnight in ${days} days.`;
-  else if (days === 1) c.textContent = "It's tonight.";
+  // countdown to midnight, New York time: seven-segment VFD clock
+  const midnight = Date.parse("2027-01-01T00:00:00-05:00");
+  const SEG = {a:"6,2 26,2 22,6 10,6", b:"27,3 27,26 23,24 23,7", c:"27,30 27,53 23,49 23,32",
+    d:"6,54 26,54 22,50 10,50", e:"5,30 9,32 9,49 5,53", f:"5,3 9,7 9,24 5,26",
+    g:"7,28 10,25.5 22,25.5 25,28 22,30.5 10,30.5"};
+  const ON = ["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg"];
+  const box = document.getElementById("digits"), digits = [];
+  const mk = (t, a = {}) => { const n = document.createElementNS("http://www.w3.org/2000/svg", t); for (const k in a) n.setAttribute(k, a[k]); return n; };
+  ["дни", "часы", "минуты", "секунды"].forEach((lab, i) => {
+    if (i) { const c = document.createElement("span"); c.className = "colon"; c.textContent = ":"; box.append(c); }
+    const g = document.createElement("div"); g.className = "grp";
+    const pair = document.createElement("div"); pair.className = "pair";
+    for (let k = 0; k < 2; k++) {
+      const svg = mk("svg", {viewBox: "0 0 32 56", "aria-hidden": "true"}), segs = {};
+      for (const s in SEG) { segs[s] = mk("polygon", {points: SEG[s], class: "seg"}); svg.append(segs[s]); }
+      pair.append(svg); digits.push(segs);
+    }
+    const l = document.createElement("span"); l.className = "lab"; l.textContent = lab;
+    g.append(pair, l); box.append(g);
+  });
+  function tick() {
+    let t = Math.max(0, Math.floor((midnight - Date.now()) / 1000));
+    if (!t) { document.getElementById("clock").innerHTML = '<span class="msg2">С Новым годом!</span>'; return; }
+    const v = [Math.min(99, Math.floor(t / 86400)), Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60];
+    String(v.map(n => String(n).padStart(2, "0")).join("")).split("").forEach((ch, i) => {
+      for (const s in digits[i]) digits[i][s].classList.toggle("on", ON[+ch].includes(s));
+    });
+    setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+  }
+  tick();
 
   const card = document.getElementById("card"), f = document.getElementById("f");
   const msg = document.getElementById("msg"), send = document.getElementById("send");
